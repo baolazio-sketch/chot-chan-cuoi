@@ -13,8 +13,8 @@
   <title>Chốt Chặn Cuối</title>
   <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-BCpp9qN2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-4HcFUeW_.css">
+  <script type="module" crossorigin src="./assets/index-Dfjd3aGG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C2yi7UE1.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -42,7 +42,7 @@
   </div>
 
   <section id="menu" hidden>
-    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Giữ lõi năng lượng qua 5 đợt quái từ 4 cổng, rồi hạ Lò Chúa.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
+    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="install" hidden>Cài game</button><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Giữ lõi năng lượng qua 5 đợt quái từ 4 cổng, rồi hạ Lò Chúa.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
     <div class="where"><h3>Chọn map</h3><div id="maps" role="group" aria-label="Chọn map"></div></div>
     <div class="hero">
       <h2 id="who"></h2><p id="gun"></p>
@@ -55,7 +55,7 @@
     <button type="button" id="play" class="go">Vào trận</button>
   </section>
 
-  <section id="cards" class="veil" hidden><h2></h2><div id="deck"></div><div id="shop"><p><b>Quầy hàng</b> <span id="purse"></span></p><div id="wares"></div></div></section>
+  <section id="cards" class="veil" hidden><h2></h2><div id="deck"></div><div id="ranks" hidden></div><div id="shop"><p><b>Quầy hàng</b> <span id="purse"></span></p><div id="wares"></div></div></section>
 
   <section id="paused" class="veil" hidden>
     <h2>Tạm dừng</h2>
@@ -64,7 +64,8 @@
       <button type="button" id="auto" aria-pressed="false">Tự ngắm và bắn</button>
       <div class="pair"><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div>
       <div id="looks" role="group" aria-label="Hình ảnh"></div>
-      <details class="how"><summary>Cách chơi</summary><p><span class="t"><b>Nửa trái màn hình:</b> chạm và kéo để đi.<br><b>Nút bắn:</b> giữ là tự ngắm, kéo để chọn hướng.<br><b>Skill:</b> chạm là tự ngắm, giữ và kéo để tự chọn chỗ.<br></span><span class="k"><b>WASD</b> đi, <b>chuột trái</b> bắn, <b>Space</b> lướt, <b>Q E R F</b> dùng skill.<br></span><b>Quái lóe đỏ:</b> nhân vật đánh gần lướt ngay lúc đó thì quái chậm lại và đòn sau mạnh gấp 3.</p></details>
+      <details class="how"><summary>Cách chơi</summary><p><span class="t"><b>Nửa trái màn hình:</b> chạm và kéo để đi.<br><b>Nút bắn:</b> giữ là tự ngắm, kéo để chọn hướng.<br><b>Skill:</b> chạm là tự ngắm, giữ và kéo để tự chọn chỗ.<br></span><span class="k"><b>WASD</b> đi, <b>chuột trái</b> bắn, <b>Space</b> lướt, <b>Q E R F</b> dùng skill.<br></span><b>Quái lóe đỏ:</b> nhân vật đánh gần lướt ngay lúc đó thì quái chậm lại và đòn sau mạnh gấp 3.<br><b>Lên cấp 2, 3, 5, 7:</b> mở thêm một skill, mở sau mạnh hơn.</p></details>
+      <button type="button" id="speed">Đo độ mượt máy này</button>
       <button type="button" data-again>Chơi lại từ đầu</button>
       <button type="button" data-home>Đổi nhân vật hoặc map</button>
     </div>
@@ -79,6 +80,9 @@
   </section>
 
   <section id="news" class="veil" role="dialog" aria-label="Có gì mới" hidden><h2></h2><div id="log"></div><button type="button" class="go">Đã hiểu</button></section>
+
+  <section id="howto" class="veil" role="dialog" aria-label="Cài game" hidden><h2>Cài game vào máy</h2><ol><li>Bấm nút <b>Chia sẻ</b> của Safari (ô vuông có mũi tên lên)</li><li>Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b></li><li>Mở game từ biểu tượng mới: toàn màn hình, không có mạng vẫn chơi được</li></ol><button type="button" class="go">Đã hiểu</button></section>
+  <section id="tested" class="veil" role="dialog" aria-label="Kết quả đo" hidden><h2>Độ mượt máy này</h2><pre></pre><button type="button" class="go">Đóng</button></section>
 
   <p id="note" role="status" hidden></p>
   <p id="fps"></p>
