@@ -11,10 +11,10 @@
   <link rel="apple-touch-icon" href="./ui/icon_180.png">
   <meta name="theme-color" content="#252b3d">
   <title>Chốt Chặn Cuối</title>
-  <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes or 2 warlords, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
+  <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes or 5 warlords, a skill type and one of 4 maps, then defend the energy core from 4 gates, or climb a 10-floor tower with two bosses and 10 difficulty tiers. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-CjEhfBj3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BK6h-_-K.css">
+  <script type="module" crossorigin src="./assets/index-CMN1gRRx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-gAgfd77_.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -44,8 +44,8 @@
   </div>
 
   <section id="menu" hidden>
-    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="install" hidden>Cài game</button><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Leo tháp từng tầng, tự chọn cổng để lên, hạ Hỏa Diêm Vương ở tầng 5.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
-    <div class="where"><h3>Chọn bản đồ</h3><div id="maps" role="group" aria-label="Chọn map"></div><button type="button" id="climb" hidden></button></div>
+    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="install" hidden>Cài game</button><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Leo 10 tầng tháp, hạ hai Diêm Vương, mở bậc khó mới và rèn sức mạnh giữ mãi.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
+    <div class="where"><h3>Chọn bản đồ</h3><div id="maps" role="group" aria-label="Chọn map"></div><div id="tier" hidden><button type="button" id="easier" aria-label="Giảm bậc khó"></button><p><b></b><small></small></p><button type="button" id="harder" aria-label="Tăng bậc khó"></button><button type="button" id="toforge"></button></div><button type="button" id="climb" hidden></button></div>
     <div class="hero">
       <h2 id="who"></h2><p id="gun"></p>
       <div id="meters"></div>
@@ -77,9 +77,11 @@
     <h2></h2>
     <dl id="stats"></dl>
     <ul id="share" aria-label="Sát thương theo skill"></ul>
-    <p id="got"></p>
+    <p id="loot"></p><p id="got"></p>
     <div class="col"><button type="button" class="go" data-again>Chơi lại</button><button type="button" data-home>Đổi nhân vật, map</button></div>
   </section>
+
+  <section id="forge" class="veil" role="dialog" aria-label="Lò rèn" hidden><h2>Lò rèn</h2><p><b id="gems"></b> <span>Qua tầng nào được ngọc tầng đó, thua vẫn giữ. Chỉ dùng cho Leo Tháp.</span></p><div id="anvil"></div><button type="button" class="go">Xong</button></section>
 
   <section id="news" class="veil" role="dialog" aria-label="Có gì mới" hidden><h2></h2><div id="log"></div><button type="button" class="go">Đã hiểu</button></section>
 
