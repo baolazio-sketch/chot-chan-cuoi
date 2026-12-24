@@ -2,13 +2,19 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chốt Chặn Cuối">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./ui/icon_180.png">
   <meta name="theme-color" content="#252b3d">
   <title>Chốt Chặn Cuối</title>
   <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-Di8butOS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-6Jh_2F0V.css">
+  <script type="module" crossorigin src="./assets/index-BCpp9qN2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4HcFUeW_.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -31,7 +37,6 @@
     <div class="side"><canvas id="map" width="308" height="238" aria-label="Bản đồ nhỏ"></canvas><button type="button" id="pause" aria-label="Tạm dừng"></button></div>
     <div class="acts"><button type="button" id="dash" class="skill"><kbd>Space</kbd><b>Lướt</b></button><div id="skills"></div><div id="fire" role="img" aria-label="Bắn"><i></i></div></div>
     <div id="drop" hidden><b></b><span>Kéo vào đây để hủy</span></div>
-    <p id="tip" hidden><span class="t"><b>Nửa trái màn hình:</b> chạm và kéo để đi.<br><b>Nút bắn:</b> giữ là tự ngắm, kéo để chọn hướng.<br><b>Skill:</b> chạm là tự ngắm; giữ và kéo để tự chọn chỗ.</span><span class="m"><b>Quái lóe đỏ:</b> lướt ngay lúc đó, quái chậm lại và đòn sau mạnh gấp 3.</span></p>
     <div id="says" role="status"></div>
     <p id="down" role="status" hidden></p>
   </div>
@@ -59,6 +64,7 @@
       <button type="button" id="auto" aria-pressed="false">Tự ngắm và bắn</button>
       <div class="pair"><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div>
       <div id="looks" role="group" aria-label="Hình ảnh"></div>
+      <details class="how"><summary>Cách chơi</summary><p><span class="t"><b>Nửa trái màn hình:</b> chạm và kéo để đi.<br><b>Nút bắn:</b> giữ là tự ngắm, kéo để chọn hướng.<br><b>Skill:</b> chạm là tự ngắm, giữ và kéo để tự chọn chỗ.<br></span><span class="k"><b>WASD</b> đi, <b>chuột trái</b> bắn, <b>Space</b> lướt, <b>Q E R F</b> dùng skill.<br></span><b>Quái lóe đỏ:</b> nhân vật đánh gần lướt ngay lúc đó thì quái chậm lại và đòn sau mạnh gấp 3.</p></details>
       <button type="button" data-again>Chơi lại từ đầu</button>
       <button type="button" data-home>Đổi nhân vật hoặc map</button>
     </div>
