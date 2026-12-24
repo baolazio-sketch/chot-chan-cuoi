@@ -13,8 +13,8 @@
   <title>Chốt Chặn Cuối</title>
   <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-BOvKgTvR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D51QWDja.css">
+  <script type="module" crossorigin src="./assets/index-C-5ll_jU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-eGlUbiAc.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -22,7 +22,8 @@
   <div id="pain" aria-hidden="true"></div>
 
   <section id="load" role="status">
-    <picture><source media="(orientation: portrait)" srcset="ui/bia_doc.jpg"><img src="./ui/bia.jpg" alt="" fetchpriority="high"></picture>
+    <picture><source media="(orientation: portrait)" srcset="ui/bia_doc.jpg"><img src="./ui/bia.jpg" alt="" fetchpriority="high"></picture><span id="ver"></span>
+    <script>/* xoay ngang ngay tu man nap, phan con lai o src/size.js */ if (matchMedia('(pointer: coarse)').matches && innerHeight > innerWidth) { const r = document.documentElement; r.style.setProperty('--gw', innerHeight + 'px'); r.style.setProperty('--gh', innerWidth + 'px'); r.classList.add('turn'); document.querySelector('#load source').remove(); }</script>
     <h1><span>Chốt Chặn</span> <b>Cuối</b></h1>
     <div class="foot"><p><span id="doing">Tải nhân vật và quái</span><b id="pct">0%</b></p><div class="track" role="progressbar" aria-label="Đang tải" aria-valuemin="0" aria-valuemax="100"><i class="run"></i></div></div>
   </section>
