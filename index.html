@@ -13,8 +13,8 @@
   <title>Chốt Chặn Cuối</title>
   <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-C9dks1Fu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D1J3OdsR.css">
+  <script type="module" crossorigin src="./assets/index-BOvKgTvR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D51QWDja.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -30,20 +30,21 @@
   <div class="play">
     <div class="me"><img id="face" alt=""><span id="lv" aria-label="Cấp">1</span><strong id="name"></strong><span id="gold" aria-label="Xu"></span><div><div id="hp" class="bar" role="img" aria-label="Máu"><i></i><b></b></div><i id="xp"></i></div></div>
     <div class="mid">
-      <p><strong id="wave"></strong> <span id="left"></span></p>
+      <p><strong id="wave"></strong> <span id="lives"></span> <span id="left"></span></p>
       <div id="core" class="bar" role="img" aria-label="Máu lõi"><i></i><b></b></div>
       <div id="boss" hidden><span>Hỏa Diêm Vương</span><div class="bar"><i></i></div></div>
     </div>
     <div class="side"><canvas id="map" width="308" height="238" aria-label="Bản đồ nhỏ"></canvas><button type="button" id="pause" aria-label="Tạm dừng"></button></div>
     <div class="acts"><button type="button" id="dash" class="skill"><kbd>Space</kbd><b>Lướt</b></button><div id="skills"></div><div id="fire" role="img" aria-label="Bắn"><i></i></div></div>
     <div id="drop" hidden><b></b><span>Kéo vào đây để hủy</span></div>
+    <div id="doors"></div>
     <div id="says" role="status"></div>
     <p id="down" role="status" hidden></p>
   </div>
 
   <section id="menu" hidden>
-    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="install" hidden>Cài game</button><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Giữ lõi năng lượng qua 5 đợt quái từ 4 cổng, rồi hạ Hỏa Diêm Vương.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
-    <div class="where"><h3>Chọn map</h3><div id="maps" role="group" aria-label="Chọn map"></div></div>
+    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="install" hidden>Cài game</button><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Leo tháp từng tầng, tự chọn cổng để lên, hạ Hỏa Diêm Vương ở tầng 5.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
+    <div class="where"><h3>Chọn chế độ</h3><div id="maps" role="group" aria-label="Chọn map"></div><button type="button" id="climb" hidden></button></div>
     <div class="hero">
       <h2 id="who"></h2><p id="gun"></p>
       <div id="meters"></div>
@@ -84,6 +85,7 @@
   <section id="howto" class="veil" role="dialog" aria-label="Cài game" hidden><h2>Cài game vào máy</h2><ol><li>Bấm nút <b>Chia sẻ</b> của Safari (ô vuông có mũi tên lên)</li><li>Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b></li><li>Mở game từ biểu tượng mới: toàn màn hình, không có mạng vẫn chơi được</li></ol><button type="button" class="go">Đã hiểu</button></section>
   <section id="tested" class="veil" role="dialog" aria-label="Kết quả đo" hidden><h2>Độ mượt máy này</h2><pre></pre><button type="button" class="go">Đóng</button></section>
 
+  <div id="warp" aria-hidden="true"><h2></h2><b></b><span></span></div>
   <p id="note" role="status" hidden></p>
   <p id="fps"></p>
 </body>
