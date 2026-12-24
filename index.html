@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#252b3d">
   <title>Chốt Chặn Cuối</title>
-  <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 8 chibi heroes, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
+  <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes, a skill type and one of 4 maps, then defend the energy core through 5 waves from 4 gates and beat the boss. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-C_BDpdDz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BAmXFaFQ.css">
+  <script type="module" crossorigin src="./assets/index-Di8butOS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-6Jh_2F0V.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -22,7 +22,7 @@
   </section>
 
   <div class="play">
-    <div class="me"><img id="face" alt=""><strong id="name"></strong><span id="gold" aria-label="Xu"></span><div id="hp" class="bar" role="img" aria-label="Máu"><i></i><b></b></div></div>
+    <div class="me"><img id="face" alt=""><span id="lv" aria-label="Cấp">1</span><strong id="name"></strong><span id="gold" aria-label="Xu"></span><div><div id="hp" class="bar" role="img" aria-label="Máu"><i></i><b></b></div><i id="xp"></i></div></div>
     <div class="mid">
       <p><strong id="wave"></strong> <span id="left"></span></p>
       <div id="core" class="bar" role="img" aria-label="Máu lõi"><i></i><b></b></div>
@@ -37,7 +37,7 @@
   </div>
 
   <section id="menu" hidden>
-    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><button type="button" id="whatsnew"></button><p class="lead">Giữ lõi năng lượng qua 5 đợt quái từ 4 cổng, rồi hạ Lò Chúa.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
+    <header class="brand"><h1><span>Chốt Chặn</span> <b>Cuối</b></h1><div class="tools"><button type="button" id="whatsnew"></button><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div><p class="lead">Giữ lõi năng lượng qua 5 đợt quái từ 4 cổng, rồi hạ Lò Chúa.</p><p class="hint">WASD đi, chuột trái bắn, Space lướt, Q E R F dùng skill, lăn chuột để phóng to</p></header>
     <div class="where"><h3>Chọn map</h3><div id="maps" role="group" aria-label="Chọn map"></div></div>
     <div class="hero">
       <h2 id="who"></h2><p id="gun"></p>
@@ -45,6 +45,7 @@
       <div id="types" role="group" aria-label="Chọn thể loại"></div>
       <ul id="list"></ul>
     </div>
+    <p id="demo" hidden><b></b><small>Chạm để bỏ qua</small></p>
     <nav id="picks" aria-label="Chọn nhân vật"></nav>
     <button type="button" id="play" class="go">Vào trận</button>
   </section>
@@ -56,6 +57,7 @@
     <div class="col">
       <button type="button" id="resume" class="go">Chơi tiếp</button>
       <button type="button" id="auto" aria-pressed="false">Tự ngắm và bắn</button>
+      <div class="pair"><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div>
       <div id="looks" role="group" aria-label="Hình ảnh"></div>
       <button type="button" data-again>Chơi lại từ đầu</button>
       <button type="button" data-home>Đổi nhân vật hoặc map</button>
