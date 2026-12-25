@@ -13,8 +13,8 @@
   <title>Chốt Chặn Cuối</title>
   <meta name="claude:search" content="Top-down 3D shooter and wave defense game in Vietnamese. Pick one of 10 chibi heroes or 5 warlords, a skill type and one of 4 maps, then defend the energy core from 4 gates, or climb a 10-floor tower with two bosses and 10 difficulty tiers. Plays with keyboard and mouse, or thumb controls on a phone.">
   <link rel="icon" href="./ui/xung_kich.webp">
-  <script type="module" crossorigin src="./assets/index-BXN-QFNQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CcHTSJgi.css">
+  <script type="module" crossorigin src="./assets/index-Dih7v0PV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DTthRavV.css">
 </head>
 <body data-state="load">
   <canvas id="stage" aria-label="Sân đấu"></canvas>
@@ -68,6 +68,7 @@
       <div class="pair"><button type="button" data-snd="music"></button><button type="button" data-snd="sfx"></button></div>
       <div id="looks" role="group" aria-label="Hình ảnh"></div>
       <details class="how"><summary>Cách chơi</summary><p><span class="t"><b>Nửa trái màn hình:</b> chạm và kéo để đi.<br><b>Nút bắn:</b> giữ là tự ngắm, kéo để chọn hướng.<br><b>Skill:</b> chạm là tự ngắm, giữ và kéo để tự chọn chỗ.<br></span><span class="k"><b>WASD</b> đi, <b>chuột trái</b> bắn, <b>Space</b> lướt, <b>Q E R F</b> dùng skill.<br></span><b>Quái lóe đỏ:</b> nhân vật đánh gần lướt ngay lúc đó thì quái chậm lại và đòn sau mạnh gấp 3.<br><b>Lên cấp 2, 3, 5, 7:</b> mở thêm một skill, mở sau mạnh hơn.</p></details>
+      <ul id="bag" aria-label="Kỳ vật đang có"></ul>
       <button type="button" id="speed">Đo độ mượt máy này</button>
       <button type="button" data-again>Chơi lại từ đầu</button>
       <button type="button" data-home>Đổi nhân vật hoặc map</button>
@@ -82,7 +83,7 @@
     <div class="col"><button type="button" class="go" data-again>Chơi lại</button><button type="button" data-home>Đổi nhân vật, map</button></div>
   </section>
 
-  <section id="forge" class="veil" role="dialog" aria-label="Lò rèn" hidden><h2>Lò rèn</h2><p><b id="gems"></b> <span>Qua tầng nào được ngọc tầng đó, thua vẫn giữ. Chỉ dùng cho Leo Tháp.</span></p><div id="anvil"></div><button type="button" class="go">Xong</button></section>
+  <section id="forge" class="veil" role="dialog" aria-label="Lò rèn" hidden><h2>Lò rèn</h2><p><b id="gems"></b> <span>Qua tầng nào được ngọc tầng đó, thua vẫn giữ. Chỉ dùng cho Leo Tháp.</span></p><h3>Việc hôm nay</h3><ul id="today"></ul><h3>Rèn</h3><div id="anvil"></div><button type="button" class="go">Xong</button></section>
 
   <section id="news" class="veil" role="dialog" aria-label="Có gì mới" hidden><h2></h2><div id="log"></div><button type="button" class="go">Đã hiểu</button></section>
 
